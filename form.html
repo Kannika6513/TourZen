@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Companion Details - TourZen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="app-header">
+                <h1>🌍 TourZen</h1>
+                <div class="progress-bar">
+                    <div class="progress-step completed"></div>
+                    <div class="progress-step active"></div>
+                    <div class="progress-step"></div>
+                </div>
+            </div>
+            
+            <form id="companionForm" class="companion-form">
+                <h2>Travel Companions & Emergency Contacts</h2>
+                <p class="form-description">Help us keep you safe by providing your travel companion and emergency contact details.</p>
+                
+                <div class="companions-section">
+                    <h3>Travel Companions</h3>
+                    <div id="companionsContainer">
+                        <div class="companion-item">
+                            <div class="form-group">
+                                <label>Companion Name</label>
+                                <input type="text" name="companion_name[]" placeholder="Full name">
+                            </div>
+                            <div class="form-group">
+                                <label>Relationship</label>
+                                <select name="companion_relationship[]">
+                                    <option value="">Select relationship</option>
+                                    <option value="spouse">Spouse</option>
+                                    <option value="family">Family Member</option>
+                                    <option value="friend">Friend</option>
+                                    <option value="colleague">Colleague</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="addCompanion" class="btn-secondary">+ Add Another Companion</button>
+                </div>
+                
+                <div class="emergency-section">
+                    <h3>Emergency Contacts</h3>
+                    <div id="emergencyContainer">
+                        <div class="emergency-item">
+                            <div class="form-group">
+                                <label>Emergency Contact Name</label>
+                                <input type="text" name="emergency_name[]" placeholder="Full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" name="emergency_phone[]" placeholder="+1234567890" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Relationship</label>
+                                <select name="emergency_relationship[]" required>
+                                    <option value="">Select relationship</option>
+                                    <option value="parent">Parent</option>
+                                    <option value="spouse">Spouse</option>
+                                    <option value="sibling">Sibling</option>
+                                    <option value="child">Child</option>
+                                    <option value="friend">Friend</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="addEmergency" class="btn-secondary">+ Add Another Contact</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="additionalNotes">Additional Notes (Optional)</label>
+                    <textarea id="additionalNotes" name="additionalNotes" placeholder="Any medical conditions, allergies, or special requirements we should know about..."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" id="backBtn" class="btn-secondary">← Back</button>
+                    <button type="submit" class="btn-primary">Continue to Dashboard →</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

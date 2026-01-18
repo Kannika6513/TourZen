@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TourZen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container dashboard-container">
+        <header class="dashboard-header">
+            <div class="user-info">
+                <h1>🌍 TourZen</h1>
+                <p>Welcome, <span id="userName">Traveler</span></p>
+            </div>
+            <div class="location-info">
+                <span id="currentLocation">📍 Current Location</span>
+            </div>
+        </header>
+        
+        <main class="dashboard-content">
+            <!-- Weather Widget -->
+            <section class="widget weather-widget">
+                <h3>🌤️ Weather</h3>
+                <div class="weather-info">
+                    <div class="temperature">
+                        <span id="temp">24°C</span>
+                        <span id="condition">Sunny</span>
+                    </div>
+                    <button id="updateWeather" class="btn-small">Update</button>
+                </div>
+            </section>
+            
+            <!-- Map Section -->
+            <section class="widget map-widget">
+                <h3>🗺️ Explore Nearby</h3>
+                <div id="mapContainer" class="map-container">
+                    <div class="map-placeholder">
+                        <p>Click to explore nearby places</p>
+                        <button id="openMap" class="btn-primary">Open Map & Filters</button>
+                    </div>
+                </div>
+                <div id="nearbyPlaces" class="nearby-places hidden"></div>
+            </section>
+            
+            <!-- Currency Converter -->
+            <section class="widget currency-widget">
+                <h3>💱 Currency Converter</h3>
+                <div class="currency-form">
+                    <div class="currency-input">
+                        <input type="number" id="amount" placeholder="Amount" value="100">
+                        <select id="fromCurrency">
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="JPY">JPY</option>
+                            <option value="CAD">CAD</option>
+                        </select>
+                        <span>to</span>
+                        <select id="toCurrency">
+                            <option value="EUR">EUR</option>
+                            <option value="USD">USD</option>
+                            <option value="GBP">GBP</option>
+                            <option value="JPY">JPY</option>
+                            <option value="CAD">CAD</option>
+                        </select>
+                    </div>
+                    <button id="convertCurrency" class="btn-secondary">Convert</button>
+                    <div id="conversionResult" class="conversion-result hidden"></div>
+                </div>
+            </section>
+            
+            <!-- Flight Info -->
+            <section class="widget flight-widget">
+                <h3>✈️ Flight Status</h3>
+                <div class="flight-form">
+                    <input type="text" id="flightNumber" placeholder="Enter flight number (e.g., AA123)">
+                    <button id="checkFlight" class="btn-secondary">Check Status</button>
+                    <div id="flightResult" class="flight-result hidden"></div>
+                </div>
+            </section>
+            
+            <!-- Enhanced Transport Suggestions -->
+            <section class="widget transport-widget">
+                <h3>🚗 Transport Options</h3>
+                <div class="transport-form">
+                    <div class="location-inputs">
+                        <div class="form-group">
+                            <label>Destination</label>
+                            <input type="text" id="destination" placeholder="Enter destination (e.g., Times Square)">
+                        </div>
+                        <div class="form-group">
+                            <label>District</label>
+                            <input type="text" id="district" placeholder="District/Area">
+                        </div>
+                        <div class="form-group">
+                            <label>State/Province</label>
+                            <input type="text" id="state" placeholder="State or Province">
+                        </div>
+                    </div>
+                    <button id="getTransport" class="btn-primary">Compare Transport Prices</button>
+                    <div id="transportResult" class="transport-result hidden"></div>
+                </div>
+            </section>
+            
+            <!-- Video Call to Embassy -->
+            <section class="widget video-call-widget">
+                <h3>📹 Embassy Video Call</h3>
+                <p class="widget-description">Connect with your embassy for immediate assistance</p>
+                <button id="startVideoCall" class="btn-primary">Start Video Call</button>
+                <div id="videoCallStatus" class="video-call-status hidden"></div>
+            </section>
+            
+            <!-- Language Translator -->
+            <section class="widget translator-widget">
+                <h3>🌐 Language Translator</h3>
+                <div class="translator-form">
+                    <div class="translation-input">
+                        <textarea id="translateText" placeholder="Enter text to translate..."></textarea>
+                        <div class="language-selectors">
+                            <select id="fromLanguage">
+                                <option value="auto">Auto-detect</option>
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="it">Italian</option>
+                                <option value="pt">Portuguese</option>
+                                <option value="ru">Russian</option>
+                                <option value="zh">Chinese</option>
+                                <option value="ja">Japanese</option>
+                                <option value="ko">Korean</option>
+                                <option value="hi">Hindi</option>
+                                <option value="ar">Arabic</option>
+                            </select>
+                            <span>→</span>
+                            <select id="toLanguage">
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="it">Italian</option>
+                                <option value="pt">Portuguese</option>
+                                <option value="ru">Russian</option>
+                                <option value="zh">Chinese</option>
+                                <option value="ja">Japanese</option>
+                                <option value="ko">Korean</option>
+                                <option value="hi">Hindi</option>
+                                <option value="ar">Arabic</option>
+                            </select>
+                        </div>
+                        <button id="translateBtn" class="btn-secondary">Translate</button>
+                    </div>
+                    <div id="translationResult" class="translation-result hidden"></div>
+                </div>
+            </section>
+            
+            <!-- Emergency Documents -->
+            <section class="widget documents-widget">
+                <h3>📄 Emergency Documents</h3>
+                <p class="widget-description">Store copies of important travel documents securely</p>
+                <div class="document-actions">
+                    <button id="uploadDocs" class="btn-secondary">Upload Documents</button>
+                    <button id="viewDocs" class="btn-secondary">View Stored Docs</button>
+                </div>
+                <div id="documentsList" class="documents-list hidden"></div>
+            </section>
+            
+            <!-- Location Sharing -->
+            <section class="widget location-widget">
+                <h3>📍 Share Location</h3>
+                <p class="widget-description">Share your real-time location with emergency contacts</p>
+                <div class="location-actions">
+                    <button id="shareLocation" class="btn-primary">Share My Location</button>
+                    <button id="stopSharing" class="btn-secondary hidden">Stop Sharing</button>
+                </div>
+                <div id="locationStatus" class="location-status hidden"></div>
+            </section>
+            
+            <!-- Helpline Directory -->
+            <section class="widget helpline-widget">
+                <h3>📞 Emergency Helplines</h3>
+                <button id="openHelplines" class="btn-primary">View Emergency Numbers</button>
+            </section>
+        </main>
+        
+        <!-- Fixed SOS Button -->
+        <div class="sos-button" id="sosButton">
+            <span>🚨 SOS</span>
+        </div>
+        
+        <!-- Floating Chatbot -->
+        <div class="chatbot-button" id="chatbotButton">
+            <span>💬</span>
+        </div>
+    </div>
+    
+    <!-- Modals -->
+    <div id="sosModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>🚨 Emergency SOS Activated</h3>
+            <p>Your emergency alert will be sent in:</p>
+            <div class="countdown" id="sosCountdown">3</div>
+            <button id="cancelSOS" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+    
+    <div id="mapModal" class="modal hidden">
+        <div class="modal-content map-modal-content">
+            <div class="modal-header">
+                <h3>🗺️ Nearby Places</h3>
+                <button class="close-modal" id="closeMapModal">&times;</button>
+            </div>
+            <div class="map-filters">
+                <button class="filter-btn" data-filter="restaurants">🍽️ Restaurants</button>
+                <button class="filter-btn" data-filter="food">🍕 Food</button>
+                <button class="filter-btn" data-filter="monuments">🏛️ Monuments</button>
+                <button class="filter-btn" data-filter="events">🎭 Cultural Events</button>
+            </div>
+            <div class="mock-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.309328289319!2d-74.00608368459391!3d40.74881797932847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1640988287765!5m2!1sen!2sus" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div id="filteredPlaces" class="filtered-places"></div>
+        </div>
+    </div>
+    
+    <div id="helplineModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📞 Emergency Helplines</h3>
+                <button class="close-modal" id="closeHelplineModal">&times;</button>
+            </div>
+            <div class="helpline-list">
+                <div class="helpline-item">
+                    <span class="helpline-icon">👮</span>
+                    <div>
+                        <strong>Police</strong>
+                        <p>911 / 112</p>
+                    </div>
+                    <button class="call-btn">Call</button>
+                </div>
+                <div class="helpline-item">
+                    <span class="helpline-icon">🚑</span>
+                    <div>
+                        <strong>Ambulance</strong>
+                        <p>911 / 112</p>
+                    </div>
+                    <button class="call-btn">Call</button>
+                </div>
+                <div class="helpline-item">
+                    <span class="helpline-icon">🔥</span>
+                    <div>
+                        <strong>Fire Department</strong>
+                        <p>911 / 112</p>
+                    </div>
+                    <button class="call-btn">Call</button>
+                </div>
+                <div class="helpline-item">
+                    <span class="helpline-icon">🏛️</span>
+                    <div>
+                        <strong>Embassy</strong>
+                        <p id="embassyNumber">+1-555-EMBASSY</p>
+                    </div>
+                    <button class="call-btn">Call</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="chatModal" class="modal hidden">
+        <div class="modal-content chat-modal-content">
+            <div class="modal-header">
+                <h3>💬 TourZen Assistant</h3>
+                <button class="close-modal" id="closeChatModal">&times;</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message bot-message">
+                    <p>Hi! I'm your TourZen assistant. How can I help you today?</p>
+                    <div class="quick-questions">
+                        <button class="quick-question" data-question="sos">What is SOS?</button>
+                        <button class="quick-question" data-question="embassy">Where is my embassy?</button>
+                        <button class="quick-question" data-question="converter">How to use converter?</button>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type your question...">
+                <button id="sendChat">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Video Call Modal -->
+    <div id="videoCallModal" class="modal hidden">
+        <div class="modal-content video-modal-content">
+            <div class="modal-header">
+                <h3>📹 Embassy Video Call</h3>
+                <button class="close-modal" id="closeVideoModal">&times;</button>
+            </div>
+            <div class="video-call-container">
+                <div class="video-section">
+                    <video id="localVideo" autoplay muted class="local-video"></video>
+                    <video id="remoteVideo" autoplay class="remote-video"></video>
+                    <div class="video-overlay">
+                        <div class="embassy-info">
+                            <h4>🏛️ Embassy Representative</h4>
+                            <p>Connecting to your embassy...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-controls">
+                    <button id="toggleVideo" class="video-control-btn">📹</button>
+                    <button id="toggleAudio" class="video-control-btn">🎤</button>
+                    <button id="endCall" class="video-control-btn end-call">📞</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Documents Modal -->
+    <div id="documentsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📄 Emergency Documents</h3>
+                <button class="close-modal" id="closeDocumentsModal">&times;</button>
+            </div>
+            <div class="documents-content">
+                <div class="upload-section">
+                    <h4>Upload Documents</h4>
+                    <input type="file" id="docUpload" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                    <p class="upload-info">Upload passport, ID, insurance, tickets, etc.</p>
+                </div>
+                <div class="stored-documents">
+                    <h4>Stored Documents</h4>
+                    <div id="storedDocsList" class="documents-grid">
+                        <!-- Documents will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Terms and Conditions Modal -->
+    <div id="termsModal" class="modal hidden">
+        <div class="modal-content terms-modal-content">
+            <div class="modal-header">
+                <h3>📋 Terms and Conditions</h3>
+            </div>
+            <div class="terms-content">
+                <h4>TourZen Travel Safety Terms of Service</h4>
+                <div class="terms-text">
+                    <h5>1. Emergency Services</h5>
+                    <p>TourZen provides emergency alert services for travelers. Our SOS feature contacts local authorities and your emergency contacts. This is not a replacement for direct emergency services.</p>
+                    
+                    <h5>2. Data Privacy</h5>
+                    <p>Your personal information, location data, and emergency contacts are stored securely on your device. We do not share this information with third parties without your consent.</p>
+                    
+                    <h5>3. Location Services</h5>
+                    <p>Location sharing features require your permission and can be disabled at any time. Location data is only shared with contacts you specify.</p>
+                    
+                    <h5>4. Embassy Services</h5>
+                    <p>Video calling to embassies is a simulated service for demonstration. In real emergencies, contact your embassy directly using provided numbers.</p>
+                    
+                    <h5>5. Document Storage</h5>
+                    <p>Document storage is for convenience only. Keep original documents secure and accessible. TourZen is not responsible for document loss.</p>
+                    
+                    <h5>6. Service Availability</h5>
+                    <p>Features depend on internet connectivity and local services. TourZen cannot guarantee service availability in all locations.</p>
+                    
+                    <h5>7. User Responsibility</h5>
+                    <p>Users are responsible for keeping emergency contact information updated and understanding local emergency procedures.</p>
+                </div>
+                <div class="terms-actions">
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="acceptTerms">
+                        <label for="acceptTerms">I have read and accept the Terms and Conditions</label>
+                    </div>
+                    <div class="terms-buttons">
+                        <button id="declineTerms" class="btn-secondary">Decline</button>
+                        <button id="acceptTermsBtn" class="btn-primary" disabled>Accept & Continue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
