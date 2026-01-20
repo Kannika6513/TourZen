@@ -83,7 +83,7 @@ No frameworks, no backend — pure frontend prototype.
 
 ## 🚧 Limitations (Being Real)
 
-* No real APIs (weather, maps, translation, flights)
+* No real APIs (weather, translation, flights, Transports)
 * No backend or authentication
 * SOS does not contact real emergency services
 * Data stored locally (not secure for production)
