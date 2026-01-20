@@ -1,6 +1,8 @@
 # 🌍 TourZen — Travel Safety App (Frontend Prototype)
 
-TourZen is a **frontend prototype** of a travel safety application designed to help travelers feel more secure while exploring unfamiliar places.
+> “India is a land of colors, culture, and endless exploration. But for a traveler, navigating a new country can be exciting and overwhelming at the same time. TourZen is a small attempt to make every journey in India feel safer, helping explorers focus on adventure while staying secure.”
+
+This repository is a **frontend demo project** created to showcase concept design, user experience, and travel-safety ideas for foreigners exploring India. This travel safety application designed to help travelers feel more secure while exploring unfamiliar places.
 The focus of this project is **user experience, feature ideation, and safety-first design**, not production-level integrations.
 
 > ⚠️ This project is a **conceptual demo**. Core services are simulated for demonstration purposes.
