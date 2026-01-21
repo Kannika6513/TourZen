@@ -1,4 +1,4 @@
-# 🌍 TourZen — Travel Safety App (Frontend Prototype)
+# 🌍 TourZen — Travel Safety App (Prototype)
 
 > “India is a land of colors, culture, and endless exploration. But for a traveler, navigating a new country can be exciting and overwhelming at the same time. TourZen is a small attempt to make every journey in India feel safer, helping explorers focus on adventure while staying secure.”
 
